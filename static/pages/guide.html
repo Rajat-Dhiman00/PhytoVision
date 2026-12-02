@@ -1,0 +1,79 @@
+<!-- ================================================================ -->
+<!-- SECTION 3: DISEASE GUIDE (FIELD REFERENCE)                       -->
+<!-- ================================================================ -->
+<section id="section-guide" class="tab-section hidden animate-fade-in space-y-6">
+
+  <!-- How to Take a Good Leaf Photo Checklist -->
+  <div class="guide-tips-banner bg-gradient-to-br from-banana-100/90 to-amber-50/80 border-2 border-banana-400/70 rounded-3xl p-5 sm:p-6 shadow-sm">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-xl bg-banana-400 text-foliage-950 flex items-center justify-center shrink-0 shadow-xs">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-lg font-extrabold text-foliage-900" data-i18n="photoTipsTitle">How to Take a Good Leaf Photo</h3>
+        <p class="text-xs sm:text-sm text-foliage-900/80" data-i18n="photoTipsSub">Follow these 4 steps for accurate MobileNetV2 predictions above 60% confidence</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="glass-card rounded-2xl p-4 flex items-start gap-3">
+        <span class="w-7 h-7 rounded-full bg-foliage-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+        <div>
+          <p class="font-bold text-sm text-foliage-900" data-i18n="tip1Title">Natural Daylight</p>
+          <p class="text-xs text-gray-600 mt-0.5" data-i18n="tip1Desc">Shoot in bright, even outdoor light. Avoid dark dusk or harsh flash.</p>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-4 flex items-start gap-3">
+        <span class="w-7 h-7 rounded-full bg-foliage-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+        <div>
+          <p class="font-bold text-sm text-foliage-900" data-i18n="tip2Title">Focus on Single Leaf</p>
+          <p class="text-xs text-gray-600 mt-0.5" data-i18n="tip2Desc">Fill the frame with one leaf showing the spots or streaks clearly.</p>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-4 flex items-start gap-3">
+        <span class="w-7 h-7 rounded-full bg-foliage-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+        <div>
+          <p class="font-bold text-sm text-foliage-900" data-i18n="tip3Title">Avoid Harsh Shadows</p>
+          <p class="text-xs text-gray-600 mt-0.5" data-i18n="tip3Desc">Ensure your hand or phone does not cast a dark shadow on the leaf.</p>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-4 flex items-start gap-3">
+        <span class="w-7 h-7 rounded-full bg-foliage-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">4</span>
+        <div>
+          <p class="font-bold text-sm text-foliage-900" data-i18n="tip4Title">Keep Camera Steady</p>
+          <p class="text-xs text-gray-600 mt-0.5" data-i18n="tip4Desc">Hold 20–30 cm away and tap to focus so lesion edges stay sharp.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Disease Guide Filter & Search Bar -->
+  <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-foliage-900" data-i18n="guideCatalogTitle">Crop Disease Catalog</h3>
+          <p class="text-xs text-gray-500" data-i18n="guideCatalogSub">Browse 38 plant diseases across 14 crops with symptoms &amp; field treatment guidance</p>
+        </div>
+        <span id="guideCountBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-200 tabular-nums">38 Classes</span>
+      </div>
+      <div class="relative w-full sm:w-72">
+        <input id="guideSearchInput" type="text" oninput="filterGuideCards()" data-i18n-placeholder="guideSearchPlaceholder" placeholder="Search disease, crop or symptom..." class="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-foliage-50/70 border border-foliage-900/15 focus:outline-none focus:ring-2 focus:ring-foliage-800 focus:bg-white transition" />
+        <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </div>
+    </div>
+
+    <div id="guideCropPills" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-gray-100"></div>
+  </div>
+
+  <!-- Dynamic Disease Reference Cards Grid -->
+  <div id="guideCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+  <!-- Disclaimer -->
+  <div class="p-4 rounded-2xl glass-card text-center text-xs sm:text-sm text-gray-600 font-medium" data-i18n="disclaimer">
+    Educational guidance only. Confirm diagnosis and treatment with a local agricultural specialist.
+  </div>
+</section>

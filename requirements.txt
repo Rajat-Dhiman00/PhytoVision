@@ -1,0 +1,17 @@
+# Core Deep Learning & Vision (PyTorch + TorchVision)
+torch>=2.2
+torchvision>=0.17
+
+# Web Backend & API
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+
+# Image Processing & Scientific Stack
+pillow>=10.0
+numpy>=1.26
+scipy>=1.12
+matplotlib>=3.8
+scikit-learn>=1.4
+seaborn>=0.13
+pandas>=2.1

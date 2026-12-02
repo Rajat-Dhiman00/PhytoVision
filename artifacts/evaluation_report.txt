@@ -1,0 +1,49 @@
+=== PLANTVILLAGE FULL EVALUATION REPORT ===
+ Accuracy  Macro precision  Macro recall  Macro F1  Validation Samples  Total Dataset Samples
+   0.9855           0.9816         0.981     0.981               10861                  54305
+
+Classification Report (38 Classes):
+                                                    precision    recall  f1-score   support
+
+                                Apple___Apple_scab       0.98      0.95      0.97       126
+                                 Apple___Black_rot       1.00      1.00      1.00       124
+                          Apple___Cedar_apple_rust       1.00      1.00      1.00        55
+                                   Apple___healthy       0.99      0.98      0.99       329
+                               Blueberry___healthy       0.99      1.00      1.00       300
+          Cherry_(including_sour)___Powdery_mildew       0.99      0.99      0.99       210
+                 Cherry_(including_sour)___healthy       1.00      0.99      1.00       171
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot       0.82      0.95      0.88       103
+                       Corn_(maize)___Common_rust_       1.00      1.00      1.00       239
+               Corn_(maize)___Northern_Leaf_Blight       0.97      0.89      0.93       197
+                            Corn_(maize)___healthy       0.99      1.00      0.99       232
+                                 Grape___Black_rot       0.98      0.99      0.99       236
+                      Grape___Esca_(Black_Measles)       0.99      0.98      0.99       277
+        Grape___Leaf_blight_(Isariopsis_Leaf_Spot)       1.00      1.00      1.00       215
+                                   Grape___healthy       1.00      0.99      0.99        85
+          Orange___Haunglongbing_(Citrus_greening)       1.00      1.00      1.00      1102
+                            Peach___Bacterial_spot       1.00      1.00      1.00       460
+                                   Peach___healthy       1.00      0.94      0.97        72
+                     Pepper,_bell___Bacterial_spot       0.99      0.98      0.99       199
+                            Pepper,_bell___healthy       0.99      0.99      0.99       296
+                             Potato___Early_blight       0.99      1.00      1.00       200
+                              Potato___Late_blight       0.97      0.97      0.97       200
+                                  Potato___healthy       0.97      0.97      0.97        30
+                               Raspberry___healthy       1.00      1.00      1.00        74
+                                 Soybean___healthy       1.00      1.00      1.00      1018
+                           Squash___Powdery_mildew       1.00      1.00      1.00       367
+                          Strawberry___Leaf_scorch       0.99      1.00      1.00       222
+                              Strawberry___healthy       1.00      1.00      1.00        91
+                           Tomato___Bacterial_spot       0.99      0.99      0.99       425
+                             Tomato___Early_blight       0.90      0.94      0.92       200
+                              Tomato___Late_blight       0.97      0.96      0.96       382
+                                Tomato___Leaf_Mold       0.98      0.99      0.99       190
+                       Tomato___Septoria_leaf_spot       0.97      0.98      0.97       354
+     Tomato___Spider_mites Two-spotted_spider_mite       0.94      0.99      0.96       335
+                              Tomato___Target_Spot       0.99      0.86      0.92       281
+            Tomato___Tomato_Yellow_Leaf_Curl_Virus       1.00      0.99      1.00      1071
+                      Tomato___Tomato_mosaic_virus       0.99      1.00      0.99        75
+                                  Tomato___healthy       0.98      1.00      0.99       318
+
+                                          accuracy                           0.99     10861
+                                         macro avg       0.98      0.98      0.98     10861
+                                      weighted avg       0.99      0.99      0.99     10861

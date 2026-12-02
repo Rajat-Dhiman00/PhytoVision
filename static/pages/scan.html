@@ -1,0 +1,387 @@
+<!-- ================================================================ -->
+<!-- SECTION 1: SCAN LEAF (SYSTEM RESPONSE DIAGNOSIS)                 -->
+<!-- ================================================================ -->
+<section id="section-scan" class="tab-section animate-fade-in space-y-6">
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Left Column: Upload, Preview, Grad-CAM & Demo Samples (7 cols) -->
+    <div class="lg:col-span-7 space-y-5">
+
+      <!-- Upload & Scanner Workstation Card -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <!-- Telemetry Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-gray-500">
+          <span class="inline-flex items-center gap-1.5 text-foliage-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span data-i18n="workstationLabel">Bio-Imaging Specimen Stage</span>
+          </span>
+          <span class="tabular-nums text-gray-500">224×224 RGB • ExG Guardrail</span>
+        </div>
+
+        <!-- Drag & Drop / Camera Upload Zone -->
+        <div id="dropZone" class="relative group border-2 border-dashed border-foliage-700/35 hover:border-foliage-700 bg-gradient-to-b from-foliage-50/75 to-white/60 rounded-2xl p-4 sm:p-5 text-center transition-all cursor-pointer">
+          <input id="leafFileInput" type="file" accept="image/*" class="hidden" />
+
+          <!-- Empty Upload Prompt -->
+          <div id="uploadPrompt" class="py-6 space-y-3.5">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-100 to-foliage-100 text-foliage-900 flex items-center justify-center shadow-sm border border-emerald-600/20 group-hover:scale-105 transition-transform duration-200">
+              <svg class="w-8 h-8 text-foliage-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-base font-extrabold text-foliage-900" data-i18n="uploadHeading">Tap to take photo or upload leaf image</p>
+              <p class="text-sm text-gray-600 mt-1" data-i18n="uploadSub">Drag &amp; drop JPG/PNG here, use live camera, or test samples below</p>
+            </div>
+            <div class="pt-1 flex flex-wrap justify-center gap-2.5">
+              <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-foliage-900 hover:bg-foliage-800 text-white text-sm font-bold shadow-sm transition">
+                <svg class="w-4 h-4 text-banana-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span data-i18n="choosePhotoBtn">Choose / Capture Photo</span>
+              </span>
+              <button type="button" onclick="event.stopPropagation(); startWebcam();" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-foliage-900 border border-foliage-900/20 hover:bg-foliage-50 hover:border-foliage-800 text-sm font-bold shadow-sm transition">
+                <svg class="w-4 h-4 text-foliage-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span data-i18n="useWebcamBtn">Use Webcam</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Webcam Container with HUD Reticle -->
+          <div id="webcamContainer" class="hidden space-y-3" onclick="event.stopPropagation();">
+            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-black flex items-center justify-center border-2 border-emerald-500/50 shadow-lg">
+              <video id="webcamVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+              <div class="absolute inset-0 pointer-events-none hud-grid-bg flex flex-col items-center justify-between p-4 sm:p-5">
+                <div class="w-full flex justify-between items-center text-white text-xs font-semibold gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                    <span>CAMERA ACTIVE</span>
+                  </span>
+                  <span id="cameraStatusText" class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-emerald-400/30 text-emerald-300">Center Leaf in Box</span>
+                </div>
+                <div class="hud-reticle-box w-48 h-48 sm:w-56 sm:h-56 border border-dashed border-emerald-400/75 rounded-2xl relative flex items-center justify-center">
+                  <span class="w-5 h-5 border-t-[3px] border-l-[3px] border-emerald-400 rounded-tl-md absolute -top-0.5 -left-0.5"></span>
+                  <span class="w-5 h-5 border-t-[3px] border-r-[3px] border-emerald-400 rounded-tr-md absolute -top-0.5 -right-0.5"></span>
+                  <span class="w-5 h-5 border-b-[3px] border-l-[3px] border-emerald-400 rounded-bl-md absolute -bottom-0.5 -left-0.5"></span>
+                  <span class="w-5 h-5 border-b-[3px] border-r-[3px] border-emerald-400 rounded-br-md absolute -bottom-0.5 -right-0.5"></span>
+                  <p class="text-xs text-white/90 font-bold bg-black/65 px-3 py-1 rounded-full backdrop-blur-sm border border-white/15">Focus on Leaf</p>
+                </div>
+                <div class="text-xs text-white/85 bg-black/65 px-3 py-1 rounded-full backdrop-blur-md border border-white/15">
+                  Hold steady 20–30 cm away in daylight
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              <button type="button" id="webcamCaptureBtn" onclick="captureWebcamPhoto()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-foliage-900 text-white text-sm font-extrabold hover:bg-foliage-800 transition shadow-md active:scale-95">
+                <svg class="w-5 h-5 text-banana-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Capture &amp; Analyze</span>
+              </button>
+              <button type="button" id="flipCameraBtn" onclick="flipCamera()" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white text-foliage-900 border border-foliage-900/20 text-sm font-bold hover:bg-gray-50 transition shadow-sm">
+                <svg class="w-4 h-4 text-foliage-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Flip Camera</span>
+              </button>
+              <button type="button" onclick="stopWebcam()" class="px-4 py-3 rounded-xl bg-white text-gray-700 border border-gray-300 text-sm font-bold hover:bg-gray-50 transition shadow-sm">
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Loaded Leaf Preview + Pixel-Aligned Grad-CAM + Split Compare Viewport -->
+          <div id="previewContainer" class="hidden relative rounded-2xl overflow-hidden bg-foliage-950 border border-emerald-500/25 shadow-xl" onclick="event.stopPropagation();">
+            <div class="relative w-full aspect-[4/3] flex items-center justify-center bg-[#071A12]">
+              <canvas id="leafCanvas" class="w-full h-full object-cover block"></canvas>
+              <canvas id="gradcamCanvas" class="absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-300 opacity-0"></canvas>
+
+              <div id="gradcamSplitLine" class="split-divider-line hidden" style="left: 55%;">
+                <div class="split-divider-handle">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/></svg>
+                </div>
+              </div>
+
+              <div class="absolute inset-3 pointer-events-none">
+                <span class="w-5 h-5 border-t-2 border-l-2 border-emerald-400/60 rounded-tl-md absolute top-0 left-0"></span>
+                <span class="w-5 h-5 border-t-2 border-r-2 border-emerald-400/60 rounded-tr-md absolute top-0 right-0"></span>
+                <span class="w-5 h-5 border-b-2 border-l-2 border-emerald-400/60 rounded-bl-md absolute bottom-0 left-0"></span>
+                <span class="w-5 h-5 border-b-2 border-r-2 border-emerald-400/60 rounded-br-md absolute bottom-0 right-0"></span>
+              </div>
+
+              <div id="scanLaser" class="scan-laser hidden"></div>
+
+              <div id="loadingOverlay" class="hidden absolute inset-0 bg-foliage-950/75 backdrop-blur-[4px] hud-grid-bg flex flex-col items-center justify-center text-white p-4 z-20">
+                <div class="relative w-14 h-14 flex items-center justify-center mb-3">
+                  <div class="absolute inset-0 border-4 border-emerald-400/30 rounded-full"></div>
+                  <div class="w-14 h-14 border-4 border-banana-400 border-t-transparent rounded-full animate-spin shadow-lg"></div>
+                </div>
+                <p id="loadingStepText" class="text-base font-extrabold tracking-wide" data-i18n="analyzingStep1">Running MobileNetV2...</p>
+                <p class="text-xs text-emerald-300 mt-1 font-semibold">224×224 RGB Tensor • Grad-CAM</p>
+              </div>
+            </div>
+
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
+              <span id="sampleBadge" class="pointer-events-auto px-3 py-1 rounded-full text-xs font-bold bg-foliage-950/85 text-white backdrop-blur-md border border-white/20 shadow-md">
+                Sample Leaf
+              </span>
+              <button type="button" onclick="event.stopPropagation(); resetScanner();" class="pointer-events-auto px-3 py-1.5 rounded-full text-xs font-bold bg-white/95 hover:bg-white text-foliage-900 shadow-md flex items-center gap-1 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span data-i18n="changePhoto">Change</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grad-CAM Controls Bar -->
+        <div id="gradcamControls" class="hidden flex-col gap-3 p-3.5 rounded-2xl subtle-surface">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="gradcamToggleBtn" type="button" onclick="toggleGradCam()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-foliage-900 border-2 border-foliage-900/20 hover:border-foliage-800 shadow-xs">
+                <svg class="w-4 h-4 text-banana-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <span id="gradcamBtnLabel" data-i18n="showGradCam">Show Grad-CAM Heatmap</span>
+              </button>
+
+              <div id="gradcamModeSwitch" class="hidden items-center bg-white/80 p-1 rounded-xl border border-foliage-900/15 text-[11px] font-bold">
+                <button id="gcModeOverlayBtn" type="button" onclick="setGradCamMode('overlay')" class="px-2.5 py-1 rounded-lg bg-foliage-900 text-white transition" data-i18n="modeOverlay">Overlay</button>
+                <button id="gcModeSplitBtn" type="button" onclick="setGradCamMode('split')" class="px-2.5 py-1 rounded-lg text-foliage-900 hover:bg-foliage-100 transition" data-i18n="modeSplit">Split Compare</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-semibold text-gray-600">
+              <span data-i18n="attentionLegend">Attention:</span>
+              <div class="w-20 sm:w-24 h-2.5 rounded-full bg-gradient-to-r from-blue-500 via-yellow-400 to-red-600 border border-black/10"></div>
+              <span data-i18n="highFocus">High</span>
+            </div>
+          </div>
+
+          <div id="gradcamOpacityControl" class="hidden flex-wrap items-center gap-4 pt-1 border-t border-foliage-900/10">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold text-gray-600" data-i18n="heatmapBlend">Blend:</span>
+              <input id="gradcamOpacitySlider" type="range" min="15" max="100" value="85" oninput="updateGradCamOpacity(this.value)" class="phyto-slider w-24" aria-label="Grad-CAM Heatmap Opacity" />
+              <span id="gradcamOpacityVal" class="text-[11px] font-extrabold text-foliage-900 tabular-nums w-8 text-right">85%</span>
+            </div>
+            <div id="gradcamSplitControl" class="hidden items-center gap-2">
+              <span class="text-[11px] font-bold text-gray-600" data-i18n="splitPosition">Split:</span>
+              <input id="gradcamSplitSlider" type="range" min="10" max="90" value="55" oninput="updateGradCamSplit(this.value)" class="phyto-slider w-24" aria-label="Grad-CAM Split Compare Position" />
+              <span id="gradcamSplitVal" class="text-[11px] font-extrabold text-foliage-900 tabular-nums w-8 text-right">55%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick-Test Demo Leaf Buttons -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-500" data-i18n="quickDemoTitle">Quick-Test Demo Samples</span>
+            <button type="button" onclick="loadDemoLeaf('low_confidence')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300 text-xs font-bold text-amber-900 transition shadow-xs" data-i18n="testLowConfBtn">Test &lt;60% Blurry Photo</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-demo="Tomato___Early_blight" onclick="loadDemoLeaf('Tomato___Early_blight')" class="demo-btn demo-chip px-3 py-2.5 rounded-xl border border-rose-200 bg-rose-50/75 hover:bg-rose-100/90 text-rose-950 font-bold text-xs flex items-center gap-2.5 text-left shadow-xs">
+              <span class="w-3 h-3 rounded-full bg-rose-600 ring-4 ring-rose-500/20 shrink-0"></span>
+              <div class="min-w-0">
+                <span class="block leading-tight">Tomato Blight</span>
+                <span class="block text-[10px] font-semibold text-rose-700/80">Early Blight</span>
+              </div>
+            </button>
+            <button type="button" data-demo="Corn_(maize)___Common_rust_" onclick="loadDemoLeaf('Corn_(maize)___Common_rust_')" class="demo-btn demo-chip px-3 py-2.5 rounded-xl border border-amber-200 bg-amber-50/75 hover:bg-amber-100/90 text-amber-950 font-bold text-xs flex items-center gap-2.5 text-left shadow-xs">
+              <span class="w-3 h-3 rounded-full bg-amber-500 ring-4 ring-amber-500/20 shrink-0"></span>
+              <div class="min-w-0">
+                <span class="block leading-tight">Corn Rust</span>
+                <span class="block text-[10px] font-semibold text-amber-700/80">Common Rust</span>
+              </div>
+            </button>
+            <button type="button" data-demo="Apple___Apple_scab" onclick="loadDemoLeaf('Apple___Apple_scab')" class="demo-btn demo-chip px-3 py-2.5 rounded-xl border border-orange-200 bg-orange-50/75 hover:bg-orange-100/90 text-orange-950 font-bold text-xs flex items-center gap-2.5 text-left shadow-xs">
+              <span class="w-3 h-3 rounded-full bg-orange-500 ring-4 ring-orange-500/20 shrink-0"></span>
+              <div class="min-w-0">
+                <span class="block leading-tight">Apple Scab</span>
+                <span class="block text-[10px] font-semibold text-orange-700/80">Fungal Lesions</span>
+              </div>
+            </button>
+            <button type="button" data-demo="Potato___Late_blight" onclick="loadDemoLeaf('Potato___Late_blight')" class="demo-btn demo-chip px-3 py-2.5 rounded-xl border border-purple-200 bg-purple-50/75 hover:bg-purple-100/90 text-purple-950 font-bold text-xs flex items-center gap-2.5 text-left shadow-xs">
+              <span class="w-3 h-3 rounded-full bg-purple-600 ring-4 ring-purple-500/20 shrink-0"></span>
+              <div class="min-w-0">
+                <span class="block leading-tight">Potato Blight</span>
+                <span class="block text-[10px] font-semibold text-purple-700/80">Late Blight</span>
+              </div>
+            </button>
+            <button type="button" data-demo="Grape___Black_rot" onclick="loadDemoLeaf('Grape___Black_rot')" class="demo-btn demo-chip px-3 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/75 hover:bg-indigo-100/90 text-indigo-950 font-bold text-xs flex items-center gap-2.5 text-left shadow-xs">
+              <span class="w-3 h-3 rounded-full bg-indigo-600 ring-4 ring-indigo-500/20 shrink-0"></span>
+              <div class="min-w-0">
+                <span class="block leading-tight">Grape Black Rot</span>
+                <span class="block text-[10px] font-semibold text-indigo-700/80">Black Rot</span>
+              </div>
+            </button>
+            <button type="button" data-demo="Tomato___healthy" onclick="loadDemoLeaf('Tomato___healthy')" class="demo-btn demo-chip px-3 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/75 hover:bg-emerald-100/90 text-emerald-950 font-bold text-xs flex items-center gap-2.5 text-left shadow-xs">
+              <span class="w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0"></span>
+              <div class="min-w-0">
+                <span class="block leading-tight">Healthy Leaf</span>
+                <span class="block text-[10px] font-semibold text-emerald-700/80">Control Sample</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confidence Threshold Slider -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl subtle-surface">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-foliage-800 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            <span class="text-xs font-bold text-foliage-900" data-i18n="thresholdLabel">Safety Threshold:</span>
+          </div>
+          <div class="flex items-center gap-2.5 flex-1 max-w-[240px]">
+            <input id="thresholdSlider" type="range" min="40" max="85" step="5" value="60" oninput="updateConfidenceThreshold(this.value)" class="phyto-slider w-full" aria-label="Confidence Safety Threshold" />
+            <span id="thresholdValLabel" class="px-2 py-0.5 rounded-lg bg-foliage-100 text-foliage-900 text-xs font-extrabold tabular-nums w-11 text-center shrink-0">60%</span>
+          </div>
+        </div>
+
+        <!-- Primary Analyze CTA Button -->
+        <button id="analyzeBtn" type="button" onclick="analyzeLeaf()" disabled class="cta-glow w-full py-4 px-6 rounded-2xl font-extrabold text-base sm:text-lg transition-all flex items-center justify-center gap-3 text-white active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
+          <svg class="w-6 h-6 text-banana-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+          <span data-i18n="analyzeBtn">Analyze Leaf</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Column: Diagnosis Results Panel (5 cols) -->
+    <div class="lg:col-span-5 space-y-5">
+
+      <!-- Placeholder State before Analysis -->
+      <div id="resultPlaceholder" class="glass-card rounded-3xl p-7 sm:p-8 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-banana-100 to-emerald-50 border border-banana-400/35 text-foliage-900 flex items-center justify-center shadow-sm">
+          <svg class="w-8 h-8 text-banana-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-extrabold text-foliage-900" data-i18n="readyTitle">Ready for System Response</h3>
+        <p class="text-sm text-gray-600 leading-relaxed" data-i18n="readyDesc">
+          Upload a plant leaf photo, use the live camera, or select one of the quick-test samples on the left, then tap Analyze Leaf to view system response predictions, Grad-CAM attention, and field action advice.
+        </p>
+        <div class="pt-2 grid grid-cols-2 gap-3 text-left text-xs">
+          <div class="p-3.5 rounded-2xl subtle-surface">
+            <p id="readyThresholdTitle" class="font-extrabold text-foliage-900">60% Threshold</p>
+            <p class="text-gray-600 mt-0.5" data-i18n="readyFeat1">Auto-warns on unclear photos</p>
+          </div>
+          <div class="p-3.5 rounded-2xl subtle-surface">
+            <p class="font-extrabold text-foliage-900">Grad-CAM Map</p>
+            <p class="text-gray-600 mt-0.5" data-i18n="readyFeat2">Highlights leaf lesion zones</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Result Card -->
+      <div id="resultCard" class="hidden glass-card rounded-3xl p-5 sm:p-6 space-y-5 animate-fade-in">
+
+        <!-- Dedicated No Plant Foliage Detected Warning Card -->
+        <div id="noPlantAlert" class="hidden p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-950 flex items-start gap-3 shadow-xs">
+          <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M20.618 5.984A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 id="noPlantAlertTitle" class="font-extrabold text-sm" data-i18n="noPlantTitle">No Plant Foliage Detected</h4>
+            <p id="noPlantAlertMsg" class="text-xs sm:text-sm mt-1 leading-relaxed text-rose-900/90" data-i18n="noPlantMsg">
+              The submitted frame does not appear to contain plant foliage. Please point the camera or upload a clear photo of a single crop leaf.
+            </p>
+          </div>
+        </div>
+
+        <!-- Low Confidence Warning Banner (< 60%) -->
+        <div id="lowConfidenceAlert" class="hidden p-4 rounded-2xl bg-banana-100 border-2 border-banana-500 text-amber-950 flex items-start gap-3">
+          <svg class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          <div>
+            <h4 class="font-extrabold text-sm" data-i18n="lowConfTitle">Low Confidence (&lt; 60%) — Retake Photo</h4>
+            <p class="text-xs sm:text-sm mt-1 leading-relaxed" data-i18n="lowConfMsg">
+              The system response confidence is below the 60% safety threshold. Please retake a clearer, well-lit photo focusing on a single plant leaf in natural daylight.
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary Diagnosis Header with Multi-Stop Radial Confidence Gauge -->
+        <div class="flex items-center justify-between gap-4 pb-4 border-b border-gray-100">
+          <div class="min-w-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400" data-i18n="primaryDiagnosis">Primary Diagnosis</span>
+            <h3 id="resClassName" class="text-xl sm:text-2xl font-extrabold text-foliage-900 mt-1 leading-tight break-words">Tomato - Early Blight</h3>
+            <div class="mt-2">
+              <span id="resSeverityBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 shadow-xs">
+                Potentially significant
+              </span>
+            </div>
+          </div>
+
+          <div class="shrink-0 flex flex-col items-center">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <defs>
+                  <linearGradient id="confidenceGaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop id="gaugeGradStart" offset="0%" stop-color="#34D399" />
+                    <stop id="gaugeGradEnd" offset="100%" stop-color="#2D6A4F" />
+                  </linearGradient>
+                </defs>
+                <circle cx="40" cy="40" r="33" fill="none" stroke-width="7" class="gauge-track" />
+                <circle id="confidenceGaugeCircle" cx="40" cy="40" r="33" fill="none" stroke="url(#confidenceGaugeGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="207.35" class="gauge-ring-progress" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <p id="resConfidence" class="text-base font-extrabold text-foliage-800 leading-none tabular-nums">91.4%</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 mt-1" data-i18n="confidence">Confidence</span>
+          </div>
+        </div>
+
+        <!-- Top-3 Predictions Probability Bars -->
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500" data-i18n="top3Title">Top-3 Model Predictions</h4>
+          <div id="top3Container" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Symptoms & Recommended Field Action -->
+        <div class="rounded-2xl subtle-surface p-4 space-y-3">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-foliage-800 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span data-i18n="symptomsHeading">Symptoms</span>
+            </h4>
+            <p id="resSymptoms" class="text-sm text-gray-700 mt-1 leading-relaxed"></p>
+          </div>
+          <div class="pt-2.5 border-t border-gray-100">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-foliage-800 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span data-i18n="actionHeading">Recommended Field Action</span>
+            </h4>
+            <p id="resAction" class="text-sm text-gray-800 font-medium mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Plot / Field Name Input + Save & Download Actions -->
+        <div class="space-y-2.5">
+          <div class="relative">
+            <input id="plotNameInput" type="text" maxlength="48" data-i18n-placeholder="plotInputPlaceholder" placeholder="Plot / Field Name (e.g. Plot A - North)" class="w-full pl-9 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-foliage-50/75 border border-foliage-900/15 text-foliage-900 focus:outline-none focus:ring-2 focus:ring-foliage-800 transition" />
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="saveLogBtn" type="button" onclick="saveCurrentScanToLog()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-banana-400 to-banana-500 hover:brightness-105 text-foliage-950 font-extrabold text-sm shadow-sm transition-all flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+              </svg>
+              <span data-i18n="saveLogBtn">Save to Farm Log</span>
+            </button>
+            <button id="downloadReportBtn" type="button" onclick="downloadDiagnosisReport()" class="w-full py-3 px-4 rounded-2xl bg-foliage-50 hover:bg-foliage-100 text-foliage-900 border border-foliage-900/20 font-extrabold text-sm shadow-xs transition-all flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed">
+              <svg class="w-4 h-4 text-foliage-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              <span data-i18n="downloadReportBtn">Download Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mandatory Educational Disclaimer Banner -->
+        <div class="p-3.5 rounded-xl bg-gray-100/90 border border-gray-200 flex items-start gap-2.5 text-xs text-gray-600">
+          <svg class="w-4 h-4 text-gray-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <p data-i18n="disclaimer">Educational guidance only. Confirm diagnosis and treatment with a local agricultural specialist.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,29 @@
+# Python runtimes, virtual environments & caches
+.venv/
+venv/
+python312/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Large local datasets & archives (kept out of GitHub for lightweight clones)
+PlantVillage/
+BananaLSD/
+dataset/
+*.zip
+*.tar.gz
+
+# Backups, OS/IDE files, logs & temp artifacts
+backups/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.env
+.env.*
+.vscode/
+.idea/

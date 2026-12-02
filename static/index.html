@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhytoVision PRO — Smart Crop Pathology System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232D6A4F'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3C/svg%3E" />
+
+  <script>
+    try {
+      const t = localStorage.getItem('phytovision_theme');
+      if (t === 'dark' || t === 'light') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    } catch (_) {}
+  </script>
+
+  <!-- Offline Vendor Bundles -->
+  <script src="/static/vendor/tailwindcss.js"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              foliage: { 950: '#071A12', 900: '#1B4332', 800: '#2D6A4F', 700: '#40916C', 600: '#52B788', 100: '#D8F3DC', 50: '#F1F8F3' },
+              banana: { 500: '#F4A261', 400: '#E9C46A', 100: '#FEF6E4' },
+              canvasbg: '#F2F7F3'
+            },
+            fontFamily: {
+              sans: ['Inter', 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <script src="/static/vendor/chart.umd.min.js"></script>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="/static/css/base.css?v=9" />
+  <link rel="stylesheet" href="/static/css/themes.css?v=9" />
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden relative">
+
+  <div class="ambient-mesh" aria-hidden="true"></div>
+
+  <!-- ==================== DESKTOP SIDEBAR ==================== -->
+  <aside class="hidden md:flex md:flex-col md:w-72 sidebar-surface text-white shrink-0 min-h-screen sticky top-0 h-screen z-30 relative overflow-hidden">
+    <div class="absolute inset-0 sidebar-grid-overlay pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative p-6 border-b border-white/10 flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-banana-400 via-banana-500 to-emerald-400 p-[1.5px] shadow-lg shrink-0">
+        <div class="w-full h-full rounded-[14px] bg-gradient-to-br from-banana-400 to-banana-500 flex items-center justify-center">
+          <svg class="w-6 h-6 text-foliage-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-base font-extrabold tracking-tight leading-tight flex items-center gap-2">
+          <span>PhytoVision</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-md bg-emerald-400/20 text-emerald-300 border border-emerald-400/35 shadow-xs">PRO</span>
+        </h1>
+        <p class="text-xs text-foliage-100/75 font-medium truncate mt-0.5" data-i18n="appSubtitle">MobileNetV2 Leaf Doctor</p>
+      </div>
+    </div>
+
+    <nav class="relative flex-1 p-4 space-y-2 overflow-y-auto" aria-label="Main Navigation">
+      <button type="button" onclick="switchTab('scan')" data-nav="scan" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-semibold transition-all duration-200 bg-white/15 text-white shadow-sm border border-white/15">
+        <svg class="w-5 h-5 shrink-0 text-banana-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span data-i18n="navScan">Scan Leaf</span>
+      </button>
+      <button type="button" onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-semibold transition-all duration-200 text-foliage-100/80 hover:bg-white/10 hover:text-white border border-transparent">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span data-i18n="navDashboard">Farm Dashboard</span>
+      </button>
+      <button type="button" onclick="switchTab('guide')" data-nav="guide" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-semibold transition-all duration-200 text-foliage-100/80 hover:bg-white/10 hover:text-white border border-transparent">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span data-i18n="navGuide">Disease Guide</span>
+      </button>
+    </nav>
+
+    <div class="relative p-4 border-t border-white/10 space-y-3">
+      <div id="sidebarHealthPill" class="p-3.5 rounded-2xl bg-black/30 border border-emerald-400/20 backdrop-blur-md space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-foliage-100/75" data-i18n="engineStatus">System Response Engine</span>
+          <span id="sidebarHealthDot" class="status-beacon w-2.5 h-2.5 rounded-full bg-emerald-400 text-emerald-400 shrink-0"></span>
+        </div>
+        <p id="sidebarHealthText" class="text-xs font-bold text-white leading-snug">Checking local engine...</p>
+        <p id="sidebarModelDetail" class="text-[11px] text-emerald-300/90 font-medium">224×224 RGB • Grad-CAM Active</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+  <div class="relative z-10 flex-1 flex flex-col min-w-0 pb-24 md:pb-10">
+    <header class="sticky top-0 z-20 glass-header border-b px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="md:hidden w-9 h-9 rounded-xl bg-gradient-to-br from-banana-400 to-banana-500 flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5 text-foliage-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </div>
+          <div class="min-w-0">
+            <h2 id="headerTitle" class="text-lg sm:text-xl font-extrabold text-foliage-900 truncate tracking-tight" data-i18n="scanTitle">Scan Plant Leaf</h2>
+            <p id="headerSubtitle" class="text-xs sm:text-sm text-gray-600 truncate hidden sm:block" data-i18n="scanSubtitle">System response leaf disease diagnosis with Grad-CAM attention</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div id="headerHealthPill" class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50/90 border border-emerald-600/20 text-foliage-900 shadow-xs" title="Model Endpoint Status">
+            <span id="headerHealthDot" class="status-beacon w-2 h-2 rounded-full bg-emerald-500 text-emerald-500 shrink-0"></span>
+            <span id="headerHealthText" class="text-xs font-bold tracking-tight whitespace-nowrap">Local MobileNetV2 • Connecting...</span>
+          </div>
+
+          <button id="themeToggleBtn" type="button" onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-foliage-50 border border-foliage-900/15 text-foliage-900 hover:bg-foliage-100 text-xs font-bold transition shadow-xs" title="Switch Theme" aria-label="Toggle Dark Bio-Lab or Daylight Field Theme">
+            <svg id="themeIconSun" class="w-4 h-4 text-amber-500 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="themeIconMoon" class="w-4 h-4 text-foliage-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <span id="themeToggleLabel" class="hidden sm:inline" data-i18n="themeDarkShort">Bio-Lab</span>
+          </button>
+
+          <div class="inline-flex items-center bg-foliage-50 p-1 rounded-xl border border-foliage-900/15 shadow-xs" role="group" aria-label="Language Selector">
+            <button id="langEnBtn" type="button" onclick="setLanguage('en')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-foliage-900 text-white shadow-sm">EN</button>
+            <button id="langHiBtn" type="button" onclick="setLanguage('hi')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-foliage-900 hover:bg-foliage-100">हिन्दी</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Partial Mount Containers -->
+    <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-6xl w-full mx-auto">
+      <div id="page-scan"></div>
+      <div id="page-dashboard"></div>
+      <div id="page-guide"></div>
+    </main>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM TAB BAR ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 glass-header border-t border-foliage-900/15 px-2 py-2 flex items-center justify-around z-30 shadow-[0_-4px_24px_rgba(0,0,0,0.08)]" aria-label="Mobile Navigation">
+    <button type="button" onclick="switchTab('scan')" data-mobile-nav="scan" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-foliage-900 bg-foliage-100 font-bold min-w-[68px]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span class="text-[11px]" data-i18n="navScanShort">Scan</span>
+    </button>
+    <button type="button" onclick="switchTab('dashboard')" data-mobile-nav="dashboard" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-gray-500 font-semibold min-w-[68px]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+      <span class="text-[11px]" data-i18n="navDashShort">Farm</span>
+    </button>
+    <button type="button" onclick="switchTab('guide')" data-mobile-nav="guide" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-gray-500 font-semibold min-w-[68px]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      <span class="text-[11px]" data-i18n="navGuideShort">Guide</span>
+    </button>
+  </nav>
+
+  <!-- ==================== PLOT LIGHTBOX MODAL ==================== -->
+  <div id="plotModal" class="hidden fixed inset-0 z-50 bg-foliage-950/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closePlotModal()">
+    <div class="relative max-w-4xl w-full glass-card rounded-3xl p-4 sm:p-6 shadow-2xl space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-3">
+        <h4 id="plotModalTitle" class="text-sm sm:text-base font-extrabold text-foliage-900">Evaluation Plot</h4>
+        <button type="button" onclick="closePlotModal()" class="p-2 rounded-xl bg-foliage-50 hover:bg-foliage-100 text-foliage-900 transition" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img id="plotModalImg" src="" alt="Evaluation Plot Preview" class="w-full max-h-[75vh] object-contain rounded-2xl bg-white" />
+    </div>
+  </div>
+
+  <!-- ==================== SPRING TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="toast-spring fixed top-5 right-5 z-50 transform translate-y-[-140%] opacity-0 pointer-events-none max-w-sm">
+    <div class="bg-foliage-950/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-emerald-400/30 flex items-center gap-3">
+      <span class="status-beacon w-2.5 h-2.5 rounded-full bg-banana-400 text-banana-400 shrink-0"></span>
+      <p id="toastMsg" class="text-sm font-semibold"></p>
+    </div>
+  </div>
+
+  <!-- ==================== MODULAR JAVASCRIPT ==================== -->
+  <script src="/static/js/state.js?v=9"></script>
+  <script src="/static/js/i18n.js?v=9"></script>
+  <script src="/static/js/theme.js?v=9"></script>
+  <script src="/static/js/camera.js?v=9"></script>
+  <script src="/static/js/gradcam.js?v=9"></script>
+  <script src="/static/js/scanner.js?v=9"></script>
+  <script src="/static/js/dashboard.js?v=9"></script>
+  <script src="/static/js/guide.js?v=9"></script>
+  <script src="/static/js/main.js?v=9"></script>
+</body>
+</html>

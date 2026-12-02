@@ -1,0 +1,210 @@
+/* =========================================================================
+   PhytoVision PRO — Dual-Theme Overrides (Dark Bio-Lab / Daylight Field)
+   ========================================================================= */
+
+[data-theme="dark"] {
+  --canvas-bg: #05110C;
+  --ink-primary: #ECFDF5;
+  --surface-card: rgba(11, 31, 23, 0.82);
+  --surface-subtle: rgba(16, 46, 34, 0.78);
+  --surface-header: rgba(6, 20, 14, 0.84);
+  --border-card: rgba(52, 211, 153, 0.16);
+  --shadow-card: 0 1px 0 rgba(167, 243, 208, 0.06) inset, 0 18px 42px -16px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 1px 0 rgba(52, 211, 153, 0.18) inset, 0 24px 50px -14px rgba(0, 0, 0, 0.8);
+  --gauge-track: #143729;
+}
+
+[data-theme="dark"] .ambient-mesh {
+  background:
+    radial-gradient(64rem 42rem at 86% -8%, rgba(16, 185, 129, 0.16), transparent 60%),
+    radial-gradient(46rem 34rem at 16% 18%, rgba(233, 196, 106, 0.07), transparent 60%),
+    radial-gradient(52rem 40rem at 78% 95%, rgba(5, 150, 105, 0.12), transparent 62%);
+}
+
+[data-theme="dark"] .text-foliage-900 { color: #ECFDF5 !important; }
+[data-theme="dark"] .text-foliage-800 { color: #6EE7B7 !important; }
+[data-theme="dark"] .text-emerald-700 { color: #34D399 !important; }
+[data-theme="dark"] .text-amber-700 { color: #FBBF24 !important; }
+[data-theme="dark"] .text-red-700 { color: #F87171 !important; }
+[data-theme="dark"] .text-red-600\/85 { color: rgba(252, 165, 165, 0.85) !important; }
+[data-theme="dark"] .text-gray-800 { color: #E2EFE8 !important; }
+[data-theme="dark"] .text-gray-700 { color: #C5DED0 !important; }
+[data-theme="dark"] .text-gray-600 { color: #9BB8A8 !important; }
+[data-theme="dark"] .text-gray-500 { color: #83A593 !important; }
+[data-theme="dark"] .text-gray-400 { color: #6B8E7C !important; }
+[data-theme="dark"] .text-foliage-900\/80 { color: rgba(209, 250, 229, 0.82) !important; }
+
+[data-theme="dark"] .border-gray-100,
+[data-theme="dark"] .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(52, 211, 153, 0.12) !important;
+}
+
+[data-theme="dark"] .bg-foliage-50,
+[data-theme="dark"] .bg-foliage-50\/90,
+[data-theme="dark"] .bg-foliage-50\/75,
+[data-theme="dark"] .bg-foliage-50\/70,
+[data-theme="dark"] .bg-foliage-50\/45 {
+  background-color: rgba(16, 46, 34, 0.78) !important;
+}
+[data-theme="dark"] #plotNameInput::placeholder { color: #7FA390 !important; }
+
+[data-theme="dark"] .bg-foliage-100,
+[data-theme="dark"] .bg-foliage-100\/70,
+[data-theme="dark"] .bg-foliage-100\/80,
+[data-theme="dark"] .hover\:bg-foliage-100:hover {
+  background-color: rgba(16, 78, 53, 0.68) !important;
+}
+
+[data-theme="dark"] .bg-foliage-900 {
+  background-color: #047857 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-white\/80,
+[data-theme="dark"] .bg-white\/90,
+[data-theme="dark"] .bg-white\/95 {
+  background-color: rgba(12, 34, 25, 0.90) !important;
+}
+
+[data-theme="dark"] #gradcamModeSwitch {
+  background-color: rgba(8, 26, 19, 0.88) !important;
+  border-color: rgba(52, 211, 153, 0.25) !important;
+}
+
+[data-theme="dark"] .mobile-nav-btn.bg-foliage-100 {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+  color: #A7F3D0 !important;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+[data-theme="dark"] .bg-emerald-100 {
+  background-color: rgba(6, 78, 59, 0.72) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+[data-theme="dark"] .text-emerald-800,
+[data-theme="dark"] .text-emerald-900 {
+  color: #A7F3D0 !important;
+}
+
+[data-theme="dark"] .bg-amber-100,
+[data-theme="dark"] .bg-amber-100\/80 {
+  background-color: rgba(120, 53, 15, 0.68) !important;
+  border-color: rgba(251, 191, 36, 0.38) !important;
+}
+[data-theme="dark"] .text-amber-800,
+[data-theme="dark"] .text-amber-900 {
+  color: #FDE68A !important;
+}
+
+[data-theme="dark"] .bg-orange-100 {
+  background-color: rgba(124, 45, 18, 0.68) !important;
+  border-color: rgba(251, 146, 60, 0.38) !important;
+}
+[data-theme="dark"] .text-orange-900 { color: #FED7AA !important; }
+
+[data-theme="dark"] .bg-red-100 {
+  background-color: rgba(127, 29, 29, 0.68) !important;
+  border-color: rgba(248, 113, 113, 0.38) !important;
+}
+[data-theme="dark"] .bg-red-50 { background-color: rgba(127, 29, 29, 0.45) !important; }
+[data-theme="dark"] .text-red-800,
+[data-theme="dark"] .text-red-900 { color: #FECACA !important; }
+
+[data-theme="dark"] .bg-rose-100 {
+  background-color: rgba(136, 19, 55, 0.70) !important;
+  border-color: rgba(251, 113, 133, 0.38) !important;
+}
+[data-theme="dark"] .bg-rose-50 {
+  background-color: rgba(136, 19, 55, 0.48) !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+}
+[data-theme="dark"] .text-rose-700,
+[data-theme="dark"] .text-rose-900 { color: #FECDD3 !important; }
+
+[data-theme="dark"] .rank-badge {
+  background-color: rgba(6, 78, 59, 0.80) !important;
+  color: #A7F3D0 !important;
+  border: 1px solid rgba(52, 211, 153, 0.32);
+}
+
+[data-theme="dark"] #uploadPrompt .w-16 {
+  background: rgba(16, 62, 43, 0.82) !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+}
+
+[data-theme="dark"] .bg-gray-100\/90 {
+  background-color: rgba(14, 38, 28, 0.85) !important;
+  border-color: rgba(52, 211, 153, 0.14) !important;
+}
+
+[data-theme="dark"] #dropZone {
+  background: linear-gradient(180deg, rgba(14, 41, 30, 0.78) 0%, rgba(8, 24, 17, 0.85) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+}
+[data-theme="dark"] #dropZone:hover { border-color: rgba(52, 211, 153, 0.55) !important; }
+
+[data-theme="dark"] #headerHealthPill {
+  background-color: rgba(16, 48, 35, 0.88) !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+  color: #D1FAE5 !important;
+}
+
+[data-theme="dark"] #guideSearchInput {
+  background-color: rgba(9, 26, 19, 0.9) !important;
+  color: #ECFDF5 !important;
+  border-color: rgba(52, 211, 153, 0.22) !important;
+}
+[data-theme="dark"] #guideSearchInput::placeholder { color: #7FA390 !important; }
+
+[data-theme="dark"] .guide-tips-banner {
+  background: linear-gradient(135deg, rgba(35, 34, 14, 0.78) 0%, rgba(18, 41, 29, 0.88) 100%) !important;
+  border-color: rgba(233, 196, 106, 0.35) !important;
+}
+
+[data-theme="dark"] .demo-chip {
+  background-color: rgba(14, 38, 28, 0.88) !important;
+  border-color: rgba(52, 211, 153, 0.2) !important;
+  color: #ECFDF5 !important;
+}
+[data-theme="dark"] .demo-chip:hover {
+  background-color: rgba(22, 58, 43, 0.95) !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+}
+[data-theme="dark"] .demo-chip.is-selected {
+  box-shadow: 0 0 0 2px #34D399, 0 10px 22px -8px rgba(52, 211, 153, 0.38) !important;
+}
+
+[data-theme="dark"] #noPlantAlert {
+  background-color: rgba(65, 16, 26, 0.82) !important;
+  border-color: rgba(251, 113, 133, 0.48) !important;
+  color: #FFE4E6 !important;
+}
+[data-theme="dark"] #noPlantAlertMsg { color: rgba(255, 228, 230, 0.88) !important; }
+
+[data-theme="dark"] #lowConfidenceAlert {
+  background-color: rgba(64, 42, 10, 0.82) !important;
+  border-color: rgba(244, 162, 97, 0.55) !important;
+  color: #FEF3C7 !important;
+}
+
+[data-theme="dark"] input[type="range"].phyto-slider {
+  background: linear-gradient(90deg, #13382A, #34D399, #E9C46A);
+}
+[data-theme="dark"] input[type="range"].phyto-slider::-webkit-slider-thumb {
+  background: #34D399;
+  border-color: #06130E;
+}
+
+[data-theme="dark"] .cta-glow {
+  background: linear-gradient(135deg, #059669 0%, #10B981 52%, #34D399 100%);
+  color: #041910 !important;
+  box-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.48);
+}
+[data-theme="dark"] .cta-glow svg { color: #041910 !important; }
+[data-theme="dark"] .cta-glow:hover:not(:disabled) {
+  background: linear-gradient(135deg, #10B981 0%, #34D399 60%, #6EE7B7 100%);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track { background: #071A12; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #1F513D; }

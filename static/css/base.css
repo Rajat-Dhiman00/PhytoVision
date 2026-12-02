@@ -1,0 +1,322 @@
+/* =========================================================================
+   PhytoVision PRO — Base Stylesheet (Layout, Glassmorphism, Animations)
+   100% Offline-Safe
+   ========================================================================= */
+
+:root {
+  --canvas-bg: #F2F7F3;
+  --ink-primary: #0F2318;
+  --surface-card: rgba(255, 255, 255, 0.90);
+  --surface-subtle: rgba(241, 248, 243, 0.88);
+  --surface-header: rgba(255, 255, 255, 0.82);
+  --border-card: rgba(27, 67, 50, 0.11);
+  --shadow-card: 0 1px 2px rgba(15, 35, 24, 0.04), 0 14px 36px -14px rgba(27, 67, 50, 0.12);
+  --shadow-card-hover: 0 6px 16px rgba(15, 35, 24, 0.06), 0 22px 44px -14px rgba(27, 67, 50, 0.18);
+  --gauge-track: #E2EDE6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--canvas-bg);
+  color: var(--ink-primary);
+  font-family: 'Inter', 'Segoe UI', 'Nirmala UI', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== AMBIENT BOTANICAL MESH BACKGROUND ==================== */
+.ambient-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(64rem 42rem at 86% -8%, rgba(82, 183, 136, 0.16), transparent 60%),
+    radial-gradient(48rem 36rem at 14% 12%, rgba(233, 196, 106, 0.12), transparent 60%),
+    radial-gradient(52rem 40rem at 78% 96%, rgba(45, 106, 79, 0.11), transparent 62%);
+}
+
+/* ==================== LAYERED GLASSMORPHISM SURFACES ==================== */
+.sidebar-surface {
+  background: linear-gradient(168deg, #071B13 0%, #0F2F22 52%, #17402F 100%);
+  box-shadow: 4px 0 36px rgba(4, 18, 12, 0.28);
+  border-right: 1px solid rgba(52, 211, 153, 0.12);
+}
+
+.sidebar-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.glass-header {
+  background: var(--surface-header);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border-color: var(--border-card);
+}
+
+.glass-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.3s ease;
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(52, 211, 153, 0.34);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.subtle-surface {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-card);
+}
+
+/* ==================== KPI TOP ACCENT GLOW ==================== */
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: var(--kpi-accent, linear-gradient(90deg, #34D399, #2D6A4F));
+  opacity: 0.85;
+}
+
+/* ==================== TAB / VIEW TRANSITIONS ==================== */
+@keyframes sectionFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: sectionFadeSlide 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ==================== SCANNER LASER & HUD RETICLE ==================== */
+@keyframes scanLaser {
+  0% { top: 4%; opacity: 0.88; }
+  50% { top: 93%; opacity: 1; }
+  100% { top: 4%; opacity: 0.88; }
+}
+
+.scan-laser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent 2%, #34D399 20%, #E9C46A 50%, #F4A261 80%, transparent 98%);
+  box-shadow:
+    0 0 18px 4px rgba(233, 196, 106, 0.85),
+    0 0 36px 8px rgba(52, 211, 153, 0.48);
+  animation: scanLaser 1.6s ease-in-out infinite;
+  z-index: 30;
+}
+
+.scan-laser::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -32px;
+  height: 32px;
+  background: linear-gradient(to bottom, transparent, rgba(52, 211, 153, 0.18));
+  pointer-events: none;
+}
+
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(52, 211, 153, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes hudPulse {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.015); }
+}
+
+.hud-reticle-box {
+  animation: hudPulse 2.4s ease-in-out infinite;
+}
+
+/* ==================== GRAD-CAM SPLIT COMPARE DIVIDER ==================== */
+.split-divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(52, 211, 153, 0.2), #34D399, #E9C46A, #34D399, rgba(52, 211, 153, 0.2));
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.split-divider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #0B261C;
+  border: 2px solid #34D399;
+  color: #ECFDF5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* ==================== STATUS BEACON PULSE ==================== */
+@keyframes beaconRing {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  70% { transform: scale(1.95); opacity: 0; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+
+.status-beacon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-beacon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: beaconRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* ==================== RADIAL CONFIDENCE GAUGE ==================== */
+.gauge-track {
+  stroke: var(--gauge-track);
+  transition: stroke 0.3s ease;
+}
+
+.gauge-ring-progress {
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.35));
+}
+
+/* ==================== TOP-3 PROGRESS BARS ==================== */
+.prob-bar-fill {
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 12px rgba(45, 106, 79, 0.32);
+}
+
+/* ==================== GRAD-CAM OPACITY & SPLIT SLIDER ==================== */
+input[type="range"].phyto-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #D8F3DC, #52B788, #1B4332);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].phyto-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  background: #1B4332;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(17, 36, 25, 0.35);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].phyto-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].phyto-slider::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  background: #1B4332;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(17, 36, 25, 0.35);
+}
+
+/* ==================== SPRING TOAST NOTIFICATION ==================== */
+.toast-spring {
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+/* ==================== PRIMARY CTA SHIMMER ==================== */
+.cta-glow {
+  background: linear-gradient(135deg, #113627 0%, #1B4332 48%, #2D6A4F 100%);
+  box-shadow: 0 12px 26px -8px rgba(27, 67, 50, 0.48), 0 1px 0 rgba(167, 243, 208, 0.22) inset;
+}
+
+.cta-glow:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 55%, #40916C 100%);
+  box-shadow: 0 16px 32px -8px rgba(45, 106, 79, 0.56);
+  transform: translateY(-1px);
+}
+
+/* ==================== DEMO SAMPLE CHIPS ==================== */
+.demo-chip {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.demo-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(27, 67, 50, 0.22);
+}
+
+.demo-chip.is-selected {
+  box-shadow: 0 0 0 2px #1B4332, 0 8px 18px -6px rgba(27, 67, 50, 0.28);
+}
+
+/* ==================== CUSTOM SCROLLBAR ==================== */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ECF2ED;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #A9C7B5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2D6A4F;
+}
